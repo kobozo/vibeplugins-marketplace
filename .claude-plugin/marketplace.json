@@ -1,0 +1,8 @@
+{
+  "name": "VibePlugins",
+  "description": "Official VibePlugins marketplace. Discover and install Claude Code plugins and skills from any AI coding agent via the VibePlugins MCP.",
+  "owner": "kobozo",
+  "plugins": [
+    "plugins/vibeplugins"
+  ]
+}

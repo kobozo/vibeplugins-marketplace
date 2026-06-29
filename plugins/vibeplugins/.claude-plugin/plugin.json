@@ -1,0 +1,13 @@
+{
+  "name": "vibeplugins",
+  "version": "0.1.0",
+  "description": "Find and install Claude Code plugins or skills for a task by asking your AI agent. Searches the VibePlugins hub via its MCP and prefers marketplaces you already have installed.",
+  "author": "Kobozo",
+  "keywords": [
+    "discovery",
+    "search",
+    "mcp",
+    "marketplace",
+    "skills"
+  ]
+}
