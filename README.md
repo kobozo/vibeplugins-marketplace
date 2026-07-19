@@ -12,7 +12,9 @@ Ask your agent things like:
 
 The skill calls the **VibePlugins MCP** (`search_plugins`), which searches the
 hub and returns the top matches ranked **installed-first → freshness (decay)
-→ GitHub stars**, then recommends an install.
+→ GitHub stars**, then recommends an install. Each result shows its license,
+and the skill flags copyleft or missing licenses before recommending an
+install.
 
 ## Install
 
@@ -34,6 +36,11 @@ The `find-plugins` skill needs the VibePlugins MCP server:
 2. Add the VibePlugins MCP to your tool using the URL and `X-API-Key` shown on
    your account page (a streamable-HTTP MCP server; the key goes in the
    `X-API-Key` header).
+
+Prefer not to paste your key directly into a config file? Use the env-var
+option on your account page's MCP setup card instead — it references
+`${VIBEPLUGINS_API_KEY}` and reads the value from your shell environment, so
+the real key never ends up in a committed config file.
 
 ## Layout
 

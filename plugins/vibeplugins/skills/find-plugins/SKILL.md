@@ -43,10 +43,22 @@ The MCP does the search and ranking; you orchestrate and install.
 4. **Present the top results.**
    Show the (up to) 3 results in order. Results from marketplaces the user
    already has installed come first and are marked as installed. For each,
-   show the plugin name, its marketplace, and its star count. Briefly say why
-   the top one fits the request.
+   show the plugin name, its marketplace, its star count, and its license
+   (e.g. `MIT`, `GPL-3.0`, or `No license`). Briefly say why the top one fits
+   the request.
 
-5. **Recommend and offer to install.**
+5. **Flag license concerns before offering to install.**
+   If the top pick's license tier is `copyleft`, `unrecognized`, or `none`,
+   say so explicitly before offering to install:
+   - `none`: "Note: this project has no LICENSE file (all rights reserved by
+     default) — only install if you're fine with that."
+   - `copyleft`: "Note: {spdx_id} is copyleft — may require sharing source of
+     derivative works."
+   - `unrecognized`: "Note: this project's license ({spdx_id or 'custom'})
+     isn't automatically recognized — check the repository directly."
+   `permissive` licenses need no warning.
+
+6. **Recommend and offer to install.**
    Recommend the best fit (prefer an already-installed marketplace when it is a
    reasonable match). Offer to install it, and on the user's confirmation use
    the result's `recommendedInstall` text — paste/run the AI-agnostic install
@@ -57,6 +69,8 @@ The MCP does the search and ranking; you orchestrate and install.
 
 - The ranking is: already-installed marketplaces first, then by freshness
   (decay score), then by GitHub stars. Trust that order.
+- License info (`license`/`licenseTier`) comes straight from `search_plugins`;
+  never guess a license — if the tool doesn't return one, treat it as unknown.
 - If `search_plugins` returns no results, suggest broader or different search
   terms rather than inventing a plugin.
 - Never fabricate install commands. Use only the `recommendedInstall` returned
